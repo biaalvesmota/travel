@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+--brand-color: #EF5F4C ;
+--background-color: #FFFFFF ;
+--surface-color: #F5F5F5 ;
+--skeleton-color: #D9D9D9 ;
+--text-color-primary: #313131 ;
+--text-color-secondary: #6C6C6C ;
+--shape-transparency: #ffffff8f;
+--font-familly: "Poppins", sans-serif;
+--text-lg: bold 32px/125% var(--font-familly);
+--text: 16px/150% var(--font-familly) ;
+--text-md: 14px/170% var(--font-familly);
+--text-sm: 12px/170% var(--font-familly);
+}
+
+body{
+    font: var(--text);
+    color: var(--text-color-secondary);
+    background-color: var(--background-color);
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+a:hover{
+    color: var(--brand-color);
+    text-decoration: underline;
+}
+
+.container{
+    padding-inline: 32px;
+    max-width: 1280px;
+    margin-inline: auto;
+}
+.bg-surface-color{
+    background-color: var(--surface-color);
+}
+
+/* --- Responsividade --- */
+
+/* Ajuste para Tablets e Celulares */
+@media (max-width: 768px) {
+    .container {
+        padding-inline: 20px;
+    }
+
+    /* Navbar: Esconde textos do menu para economizar espaço, se necessário, 
+       ou apenas empilha se preferir. Aqui vamos ajustar o espaçamento. */
+    nav ul {
+        gap: 12px;
+    }
+
+    /* Header/Profile: Empilha a foto e os textos */
+    #profile {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    #profile > div {
+        max-width: 100%;
+    }
+
+    /* Info: Alinha os ícones ao centro no mobile */
+    #info {
+        margin: 0 auto;
+        align-items: center;
+    }
+
+    /* Galeria: Faz as imagens ocuparem o espaço disponível */
+    main {
+        justify-content: center;
+    }
+
+    main img {
+        width: 100%; /* Imagem ocupa a largura total em telas pequenas */
+        height: auto;
+        max-width: 400px; /* Limita o crescimento para não perder qualidade */
+    }
+
+    /* Footer: Empilha os links */
+    footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    footer span:nth-child(1) {
+        margin: 0;
+    }
+}
+
+/* Ajuste para telas muito pequenas (Celulares Antigos) */
+@media (max-width: 480px) {
+    #profile h1 {
+        font-size: 24px;
+    }
+    
+    nav #primary-menu li:nth-child(2), 
+    nav #primary-menu li:nth-child(3) {
+        display: none; /* Esconde "Explore" e "Minhas Viagens" para não quebrar o layout */
+    }
+}
